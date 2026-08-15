@@ -19,6 +19,9 @@
     <div class="container nav-container">
       <a href="#" class="nav-logo">M<span class="highlight">.</span>A</a>
       <ul class="nav-links" id="navLinks">
+        <button class="nav-close" id="navClose" aria-label="Close navigation">
+          <i class="fas fa-times"></i>
+        </button>
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
@@ -367,6 +370,15 @@
         icon.classList.add('fa-bars');
         icon.classList.remove('fa-times');
       });
+    });
+
+    // Close nav on close button click (mobile)
+    const navClose = document.getElementById('navClose');
+    navClose.addEventListener('click', () => {
+      navLinks.classList.remove('nav-active');
+      const icon = navToggle.querySelector('i');
+      icon.classList.add('fa-bars');
+      icon.classList.remove('fa-times');
     });
 
     // ---- Navbar scroll effect ----
